@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TDG 2027 bản workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: bản thuyết trình điềm tĩnh, lời tự nhiên; kết luận ở tiêu đề, số liệu trong cây.
+   IDEA: mỗi màn hình là một slide của kim tự tháp Minto: tiêu đề là kết luận, cây phân cấp bên dưới đỡ kết luận.
+   PICTURE: cây với hộp đỉnh đậm, nhánh trọng điểm vàng nhạt viền Gold, thẻ lá số lớn; slide tổng quan có khối Navy giới thiệu thương hiệu; định vị là thang lợi ích hình tháp.
+   COLOUR and TYPE: Navy #1B3D6B/#112847, Paper #FBF7F0, Gold #C28A2B; Cormorant Garamond tiêu đề, Be Vietnam Pro nội dung và số.
+   LAYOUT: thanh trên cùng gồm tab nhóm và nút trước/sau; mỗi slide cao đúng một màn hình, nội dung căn giữa; dưới 760px cho cuộn.
+   BẢN WORKSHOP: số tiền, số đơn, số khách đã quy đổi theo hệ số và làm tròn; tỷ lệ, bội số, % giữ như bản gốc; tên thương hiệu giữ nguyên. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBF7F0,#0A1B33);--card:light-dark(#FFFFFF,#112847);--ink:light-dark(#1F1B16,#F4ECDD);--mut:light-dark(#6B6254,#B5AC9C);
+ --navy:light-dark(#1B3D6B,#A9C0E8);--deep:light-dark(#112847,#E3EAF3);--line:light-dark(#B9AE9A,#3B5378);--soft:light-dark(#D9CFBE,#2A3F60);
+ --hot:light-dark(#F6ECDA,#2B2A2A);--hotb:light-dark(#C28A2B,#D9A94F);--gold:light-dark(#A87420,#D9A94F);
+ --side:light-dark(#EFE9DF,#16294A);--ok:light-dark(#3F6E3A,#86B97E);--bad:light-dark(#A8453E,#E39088);--bone:light-dark(#E9E2D4,#2A3F60)}
+:root{--c-o:light-dark(#112847,#A9C0E8);--c-a:light-dark(#A8453E,#E39088);--c-b:light-dark(#A06B12,#E0B55A);--c-c:light-dark(#3F6E3A,#8CC184);--c-d:light-dark(#1B3D6B,#9DB8E8)}
+:root[data-pal=navy]{--c-a:var(--c-o);--c-b:var(--c-o);--c-c:var(--c-o);--c-d:var(--c-o)}
+:root[data-pal=contrast]{--bg:light-dark(#FFFFFF,#000000);--card:light-dark(#FFFFFF,#111111);--ink:light-dark(#111111,#FFFFFF);--mut:light-dark(#444444,#CCCCCC);--deep:light-dark(#000000,#FFFFFF);--soft:light-dark(#9E9E9E,#555555);--line:light-dark(#555555,#999999);--side:light-dark(#F1F1F1,#1C1C1C);--bone:light-dark(#E0E0E0,#333333);
+ --c-o:light-dark(#0B2545,#90CAF9);--c-a:light-dark(#B3261E,#FF8A80);--c-b:light-dark(#9A5B00,#FFCC66);--c-c:light-dark(#1B5E20,#81C784);--c-d:light-dark(#0D47A1,#82B1FF)}
+.slide{--acc:var(--c-o);--acc-t:color-mix(in srgb,var(--acc) 12%,var(--card));border-top:5px solid var(--acc)}
+.slide[data-c=a]{--acc:var(--c-a)}.slide[data-c=b]{--acc:var(--c-b)}.slide[data-c=c]{--acc:var(--c-c)}.slide[data-c=d]{--acc:var(--c-d)}
+.eyb{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-weight:700;font-size:clamp(13.5px,1.9vh,15.5px);color:var(--acc);margin-bottom:6px}
+.eyb .ltr{width:clamp(28px,4vh,34px);height:clamp(28px,4vh,34px);border-radius:6px;background:var(--acc);color:var(--card);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:clamp(19px,2.8vh,23px)}
+.eyb i{font-style:normal;color:var(--mut);font-weight:600}
+.pal{font-size:13px;color:var(--mut);white-space:nowrap}
+.pal select{font:600 13px "Be Vietnam Pro",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:6px;padding:6px 8px;min-height:36px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Be Vietnam Pro",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Cormorant Garamond","Times New Roman",serif;line-height:1.08;text-wrap:balance;margin:0}
+header.bar{flex:none;display:flex;align-items:center;gap:10px;padding:0 max(2.5vw,12px);border-bottom:1px solid var(--soft);background:var(--bg);min-height:52px}
+.brand{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:19px;color:var(--navy);white-space:nowrap}
+.tabs{display:flex;gap:2px;overflow-x:auto;flex:1}
+.tabs button{flex:none;font:600 14px "Be Vietnam Pro",sans-serif;color:var(--mut);background:none;border:0;border-bottom:3px solid transparent;padding:14px 10px 11px;cursor:pointer;min-height:50px}
+.tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+.pager{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px;color:var(--mut)}
+.pager button{width:40px;height:40px;border-radius:50%;border:1px solid var(--soft);background:var(--card);color:var(--navy);font-size:18px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--hotb);outline-offset:2px}
+@media(max-width:760px){.brand{display:none}}
+main{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(14px,2.6vh,28px) max(3vw,14px) clamp(12px,2vh,22px)}
+.slide[hidden]{display:none}
+.slide>h2{font-size:clamp(26px,4.4vh,40px);color:var(--deep);max-width:60ch}
+.slide>.lead{color:var(--mut);margin:4px 0 0;font-size:clamp(14px,1.9vh,16px)}
+.stage{flex:1 0 auto;display:flex;flex-direction:column;justify-content:safe center;margin-top:clamp(8px,1.8vh,18px)}
+.wrap{max-width:1240px;width:100%;margin:0 auto}
+@media(max-width:760px),(max-height:520px){body{overflow:auto;display:block}main{overflow:visible}.slide{position:static;min-height:calc(100dvh - 52px)}}
+.top{max-width:620px;margin:0 auto;background:#1F1B16;color:#FBF7F0;border-radius:6px;padding:clamp(8px,1.3vh,12px) 18px;text-align:center}
+.top b{display:block;font-size:clamp(16px,2.3vh,20px)}
+.top span{font-size:13px;color:#D9CFBE}
+.stem{width:1.5px;height:16px;background:var(--line);margin:0 auto}
+.row,.kids{display:grid;gap:12px;position:relative}
+.row>*,.kids>*{position:relative}
+.row>*::before,.kids>*::before{content:"";position:absolute;top:-16px;left:50%;height:16px;border-left:1.5px solid var(--line)}
+.row>*::after,.kids>*::after{content:"";position:absolute;top:-16px;left:-6px;right:-6px;border-top:1.5px solid var(--line)}
+.row>:first-child::after,.kids>:first-child::after{left:50%}
+.row>:last-child::after,.kids>:last-child::after{right:50%}
+.row{margin-top:16px}
+.grp>.box{margin-bottom:16px}
+.box{background:var(--card);border:1px solid var(--soft);border-radius:6px;padding:clamp(7px,1.2vh,11px) 12px;text-align:center}
+.box.hot{background:var(--acc-t);border-color:var(--acc)}
+.box b{display:block;font-size:clamp(15px,2.1vh,17px);color:var(--deep)}
+.box .num{font-weight:700;color:var(--acc);white-space:nowrap}
+.box span{display:block;font-size:13px;color:var(--mut)}
+.sidecol{display:flex;flex-direction:column;gap:10px}
+.sidecol .box{background:var(--side);text-align:left}
+.sidecol .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.sidecol .num{font-size:clamp(18px,2.6vh,22px);color:var(--deep)}
+.leaf{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--soft);border-radius:6px;padding:clamp(7px,1.2vh,10px) 10px}
+.leaf.hot{background:var(--acc-t);border-color:var(--acc)}
+.leaf h4{margin:0;font-size:14px;line-height:1.25;color:var(--deep)}
+.leaf .kw{font-size:12.5px;color:var(--mut);margin:3px 0 6px;line-height:1.35}
+.leaf .n{font-size:clamp(18px,3vh,24px);font-weight:700;color:var(--deep);margin-top:auto;line-height:1.15;text-wrap:balance;overflow-wrap:break-word}
+.leaf .y{font-size:12.5px;color:var(--mut)}
+.leaf .d{font-size:13px;font-weight:700}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.tag{display:block;margin-top:7px;text-align:center;font-size:12px;font-weight:700;border-radius:4px;padding:3px 6px}
+.t-hot{background:var(--acc);color:var(--card)}.t-sup{background:var(--bone);color:var(--ink)}.t-bad{background:#A8453E;color:#fff}.t-good{background:var(--ok);color:var(--card)}
+@media(max-width:980px){.kids{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important}.kids>*::before,.kids>*::after{display:none}}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr)!important;padding-left:12px;border-left:1.5px solid var(--line)}.row>*::before,.row>*::after{display:none}}
+.ov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(14px,2vw,28px);align-items:stretch}
+.ovb{background:#112847;color:#FBF7F0;border-radius:10px;padding:clamp(16px,3vh,30px) clamp(16px,2vw,28px);display:flex;flex-direction:column;gap:clamp(8px,1.6vh,16px)}
+.ovb h3{font-size:clamp(30px,5.4vh,48px);color:#FBF7F0}
+.ovb p{margin:0;color:#D9E2EF;font-size:clamp(14px,2vh,16.5px)}
+.ovb .prom{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,3vh,26px);color:#E9C27A;line-height:1.2;border-left:3px solid #C28A2B;padding-left:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:auto}
+.stats div{border-top:1px solid #3B5378;padding-top:6px;font-size:12px;color:#B5C4DA}
+.stats b{display:block;font-size:clamp(18px,2.8vh,24px);color:#FBF7F0;white-space:nowrap}
+.ovp{display:flex;flex-direction:column;gap:clamp(8px,1.5vh,14px)}
+.mix{display:flex;height:clamp(30px,5vh,42px);border-radius:6px;overflow:hidden;font-size:12px;font-weight:600}
+.mix div{display:flex;align-items:center;justify-content:center;color:#FBF7F0;white-space:nowrap;overflow:hidden;padding:0 4px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mut)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cat{background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:clamp(8px,1.4vh,12px)}
+.cat h4{margin:0 0 4px;font-size:14.5px;color:var(--deep)}
+.cat p{margin:0;font-size:13px;color:var(--mut)}
+.cat .rl{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#1B3D6B;color:#FBF7F0}
+.origin{columns:3;column-gap:14px;background:var(--side);border-radius:8px;padding:clamp(8px,1.3vh,12px) 12px}
+.origin h5{margin:0 0 2px;font-size:12px;color:var(--gold);break-after:avoid}
+.origin h5:not(:first-child){margin-top:6px}
+.bi{break-inside:avoid;font-size:12.5px;line-height:1.35;padding:2px 0}
+.bi b{color:var(--deep)}
+.bi.k b{background:var(--deep);color:var(--card);border-radius:3px;padding:0 5px}
+.lbl{font-size:13px;font-weight:700;color:var(--deep)}
+@media(max-width:900px){.ov{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.origin{columns:1}}
+@media(max-width:560px){.cats{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.scqa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.scqa div{background:var(--card);border:1px solid var(--soft);border-top:4px solid var(--acc);border-radius:6px;padding:clamp(10px,2vh,18px);font-size:clamp(14.5px,2.1vh,17px)}
+.scqa div:last-child{background:var(--acc-t);border-top-color:var(--acc)}
+.scqa b{display:block;font-size:13px;color:var(--gold);margin-bottom:6px}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(14px,3vh,28px)}
+.chain button{position:relative;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--k);color:var(--card);border:0;border-radius:8px;padding:clamp(10px,1.8vh,16px)}
+.chain button:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:700}
+.chain small{font-weight:700;opacity:.85}
+.chain b{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(20px,3vh,26px);line-height:1.1;margin-top:2px}
+@media(max-width:760px){.scqa,.chain{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chain button::after{display:none}}
+.ladder{display:flex;flex-direction:column;align-items:center}
+.ess{background:var(--acc);color:var(--card);border:3px solid #C28A2B;border-radius:999px;padding:clamp(6px,1.2vh,10px) 26px;text-align:center}
+.ess b{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3.6vh,32px);display:block;line-height:1.1}
+.ess span{font-size:13px;opacity:.9}
+.ask{font-size:12px;color:var(--gold);font-weight:600;padding:clamp(2px,.6vh,5px) 0}
+.rung{display:grid;grid-template-columns:150px minmax(0,1fr);border:1px solid var(--soft);border-radius:6px;overflow:hidden;background:var(--card)}
+.rung>div:first-child{background:var(--acc);color:var(--card);padding:clamp(6px,1.2vh,10px) 12px;font-weight:700;font-size:14px}
+.rung>div:last-child{padding:clamp(6px,1.2vh,10px) 14px;font-size:clamp(13.5px,1.9vh,15px)}
+.rung.top1{border-color:var(--hotb)}.rung.top1>div:first-child{background:#C28A2B;color:#1F1B16}
+@media(max-width:700px){.rung{width:100%!important;grid-template-columns:minmax(0,1fr)}}
+:root{--l1:light-dark(#1F6B8C,#7FC4E0);--l2:light-dark(#3F6E3A,#8CC184);--l3:light-dark(#7A4E9B,#C7A3E6);--l4:light-dark(#A06B12,#E0B55A)}
+.l1{--k:var(--l1)}.l2{--k:var(--l2)}.l3{--k:var(--l3)}.l4{--k:var(--l4)}
+.slide{overflow-y:auto}
+.lv{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:13px;color:var(--k);background:color-mix(in srgb,var(--k) 13%,var(--card));border:1.5px solid var(--k);border-radius:999px;padding:2px 9px 2px 3px;white-space:nowrap;line-height:1.3}
+.lv i{font-style:normal;width:19px;height:19px;border-radius:50%;background:var(--k);color:var(--card);display:grid;place-items:center;font-size:11.5px}
+.lv.off{opacity:.3}
+.lv.sm{font-size:11.5px;padding:1px 7px 1px 2px;gap:4px}.lv.sm i{width:16px;height:16px;font-size:10px}
+.lvs{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:6px}
+.sidecol .lvs{justify-content:flex-start}
+.fx{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:clamp(6px,1.2vh,10px);padding:6px 10px;border:1px dashed var(--line);border-radius:8px;background:var(--card);font-size:13.5px}
+.fx .fxl{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.fx .op{font-weight:700;color:var(--deep)}
+.fx .fxn{margin-left:auto;font-size:12.5px;color:var(--mut)}
+.aw{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.4fr);gap:6px 18px;align-items:center;margin-top:clamp(6px,1.2vh,10px);padding:8px 14px;border-radius:8px;background:#112847;color:#FBF7F0;border-left:4px solid #C28A2B}
+.aw .awl{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#E9C27A;line-height:1.35}
+.aw .awm{font-size:13px;color:#D9E2EF;line-height:1.35}.aw .awm b{font-size:clamp(18px,2.6vh,22px);color:#FBF7F0;white-space:nowrap}
+.aw .aws{font-size:12.5px;color:#B5C4DA;line-height:1.4}
+.aw .awr{display:block;color:#E9C27A;font-weight:600;margin-top:2px}
+@media(max-width:900px){.aw{grid-template-columns:minmax(0,1fr)}}
+.fbig{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin-bottom:clamp(8px,1.6vh,14px)}
+.fbig .eq{display:flex;align-items:center;font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3.4vh,30px);font-weight:700;color:var(--deep)}
+.fbig .fc{flex:1 1 160px;border:1.5px solid var(--k);border-radius:8px;padding:6px 10px;background:color-mix(in srgb,var(--k) 8%,var(--card))}
+.fbig .fc p{margin:4px 0 0;font-size:12.5px;color:var(--mut);line-height:1.35}.fbig .fc p b{color:var(--ink)}
+.mxw{overflow-x:auto}
+.mx{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;font-size:clamp(12.5px,1.8vh,14px);background:var(--card);border:1px solid var(--soft);border-radius:8px;overflow:hidden}
+.mx{table-layout:fixed}.mx th:nth-child(1){width:11%}.mx th:nth-child(2){width:17%}
+.mx th{text-align:left;padding:7px 9px;border-bottom:1px solid var(--soft);font-size:12.5px;color:var(--mut);vertical-align:bottom}
+.mx td{padding:clamp(5px,1vh,8px) 9px;border-bottom:1px solid var(--bone);vertical-align:top}
+.mx tr:last-child td{border-bottom:0}
+.mx td.ch b{display:block;color:var(--deep)}.mx td.ch span{font-size:12px;color:var(--mut)}
+.mx td.on{background:color-mix(in srgb,var(--k) 13%,var(--card));box-shadow:inset 4px 0 0 var(--k)}
+.mx td.k b{display:block;font-size:12.5px;color:var(--k)}.mx td.k:not(.on) b{color:var(--mut);font-weight:600}
+.mx td.k small{display:block;font-size:12.5px;color:var(--ink);line-height:1.35}
+.mx .nil{color:var(--soft)}
+.mxn{margin:8px 0 0;font-size:12.5px;color:var(--mut)}
+</style></head><body>
+
+<header class="bar"><div class="brand">Thái Dương Gia · 2027</div><nav class="tabs" id="tabs" aria-label="Phần"></nav>
+ <label class="pal">Màu <select id="pal" aria-label="Phương án màu"><option value="contrast">Tương phản cao</option><option value="muc">Theo mục</option><option value="navy">Navy thương hiệu</option></select></label>
+ <div class="pager"><button id="prev" aria-label="Slide trước">‹</button><span id="cnt"></span><button id="next" aria-label="Slide sau">›</button></div></header>
+<main id="main"></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* Công thức xuyên suốt: Doanh thu = (① Khách mới + ② Khách cũ quay lại) × ③ Tần suất mua × ④ Giá trị đơn */
+const LV=[,"Khách mới","Khách cũ quay lại","Tần suất mua","Giá trị đơn"],LVS=[,"Khách mới","Quay lại","Tần suất","Giá trị đơn"];
+const chip=(n,sm,off)=>`<span class="lv l${n}${sm?" sm":""}${off?" off":""}"><i>${n}</i>${sm?LVS[n]:LV[n]}</span>`;
+const fx=(on,note)=>`<div class="fx"><span class="fxl">Công thức</span><span class="op">Doanh thu = (</span>${chip(1,0,!on.includes(1))}<span class="op">+</span>${chip(2,0,!on.includes(2))}<span class="op">) ×</span>${chip(3,0,!on.includes(3))}<span class="op">×</span>${chip(4,0,!on.includes(4))}${note?`<span class="fxn">${note}</span>`:""}</div>`;
+const aw=r=>`<div class="aw"><div class="awl">Chỉ số nhận biết<br>mục tiêu 2027</div><div class="awm">Lượt tìm tên “Thái Dương Gia” trên Google<br><b>290 → 440</b> lượt/năm · 24 → 37/tháng · +50%</div><div class="aws">Đo kèm: số lần tên hiện trên Google khoảng 610/năm 2026 (đang −3%); khách showroom khai “biết qua đâu” trên POS 47 → 100 khách/tháng.<span class="awr">${r}</span></div></div>`;
+const L=(t,kw,n,y,d,dc,tag,tk,hot)=>({t,kw,n,y,d,dc,tag,tk,hot});
+const leaf=x=>`<div class="leaf${x.hot?" hot":""}"><h4>${x.t}</h4><div class="kw">${x.kw}</div><div class="n">${x.n.replace(/≈ /g,"≈ ")}</div>${x.y?`<div class="y">${x.y}</div>`:""}${x.d?`<div class="d ${x.dc||""}">${x.d}</div>`:""}${x.lv&&x.lv.length?`<div class="lvs">${x.lv.map(n=>chip(n,1)).join("")}</div>`:""}${x.tag?`<span class="tag t-${x.tk||"sup"}">${x.tag}</span>`:""}</div>`;
+const box=(b,side)=>`<div class="box${b.hot?" hot":""}">${side?`<div class="hd"><b>${b.t}</b><span class="num">${b.n||""}</span></div>`:`<b>${b.t}${b.n?` &nbsp;<span class="num">${b.n}</span>`:""}</b>`}${b.s?`<span>${b.s}</span>`:""}${b.lv?`<div class="lvs">${b.lv.map(n=>chip(n,1)).join("")}</div>`:""}</div>`;
+function tree(T){let li=0;
+ const cols=T.groups.map(g=>`${g.kids.length}fr`).concat(T.side?["minmax(220px,1.7fr)"]:[]).join(" ");
+ return `<div class="wrap"><div class="top"><b>${T.top[0]}</b><span>${T.top[1]}</span></div><div class="stem"></div>
+ <div class="row" style="grid-template-columns:${cols}">${T.groups.map(g=>`<div class="grp">${box(g)}<div class="kids" style="grid-template-columns:repeat(${g.kids.length},minmax(0,1fr))">${g.kids.map(k=>leaf(T.lv?{...k,lv:T.lv[li++]}:k)).join("")}</div></div>`).join("")}
+ ${T.side?`<div class="sidecol">${T.side.map(s=>box(s,1)).join("")}</div>`:""}</div></div>`}
+
+/* ---------- Tổng quan ---------- */
+/* Tỷ trọng doanh thu theo thương hiệu, làm tròn */
+const MIX=[["Hankook",32,"#1B3D6B"],["Aderia",17,"#335584"],["Krosno",12,"#C28A2B"],["Sambo",9,"#4F7A4A"],["Haengnam",7,"#7A7062"],["Khác",23,"#B5AC9C"]];
+/* [xuất xứ, [[thương hiệu, sản phẩm đại diện, 1 = top 5 doanh thu 2026]]] */
+const ORG=[["Hàn Quốc",[["Hankook","Set mâm sứ tro xương, dòng PROUNA",1],["Haengnam","Bộ đồ ăn, ấm tách sứ xương",1],["Sambo","Set mâm sứ hoa văn",1],["Seokchon","Bộ mâm cơm, bộ ấm trà"],["The Glass","Hộp, lọ thủy tinh đựng thực phẩm"]]],
+ ["Nhật Bản",[["Aderia","Ly Edo Kiriko, lọ đựng thực phẩm eCap",1],["SunLife","Đũa sơn mài Wakasa"],["Chokin Art","Lọ hoa mạ vàng 24k"]]],
+ ["Châu Âu",[["Krosno","Ly vang, ly bia pha lê siêu mỏng",1],["Cristal d'Arques","Ly vang, lọ hoa pha lê"],["Luminarc","Bát đĩa, ly thủy tinh trắng sứ"],["Arcuisine","Khay nướng, bát trộn chịu nhiệt"],["Simax","Bình trà, bình nước chịu nhiệt"],["Glencairn","Ly whisky chuyên dụng"],["Irena","Pha lê màu, quà Tết"],["Walther Glas","Thủy tinh vân mây"]]],
+ ["Các nước khác",[["RAK Glass","Bát đĩa chuẩn khách sạn 5 sao"]]]];
+const OV=`<div class="wrap ov">
+ <div class="ovb"><h3>Thái Dương Gia</h3>
+  <p>Từ năm 1994, chúng tôi nhập khẩu và tuyển chọn thủy tinh, pha lê, gốm sứ cao cấp từ châu Âu, Nhật Bản và Hàn Quốc cho bàn ăn và căn bếp của gia đình Việt.</p>
+  <div class="prom">“Chúng tôi chỉ mang về những gì mình dám dùng cho chính nhà mình.”</div>
+  <p>Khách đến với Thái Dương Gia qua showroom Hà Nội, website, Shopee, Zalo và Facebook.</p>
+  <div class="stats"><div><b>32 năm</b>tuyển chọn</div><div><b>17</b>thương hiệu gốc</div><div><b>4,9★</b>400+ đánh giá Shopee</div><div><b>~5,2 tỷ</b>doanh thu bán lẻ 2026</div></div></div>
+ <div class="ovp">
+  <div class="lbl">Doanh thu 2026 theo thương hiệu</div>
+  <div class="mix">${MIX.map(m=>`<div style="width:${m[1]}%;background:${m[2]}">${m[1]>8?m[1]+"%":""}</div>`).join("")}</div>
+  <div class="lg">${MIX.map(m=>`<span><i style="background:${m[2]}"></i>${m[0]} ${m[1]}%</span>`).join("")}</div>
+  <div class="lbl">Ba ngành hàng</div>
+  <div class="cats">
+   <div class="cat"><h4>Đồ phòng ăn</h4><p>Bát đĩa sứ xương, set mâm, ly vang, bộ bàn ăn</p><span class="rl">Bán chính</span></div>
+   <div class="cat"><h4>Đồ nhà bếp</h4><p>Lọ đựng thực phẩm, khay nướng chịu nhiệt, bình ngâm</p><span class="rl">Kéo khách mới</span></div>
+   <div class="cat"><h4>Đồ trang trí, quà tặng</h4><p>Lọ hoa pha lê, set quà, đồ decor</p><span class="rl">Lãi tốt</span></div>
+  </div>
+  <div class="lbl">17 thương hiệu và sản phẩm đại diện</div>
+  <div class="origin">${ORG.map(o=>`<h5>${o[0]}</h5>`+o[1].map(b=>`<div class="bi${b[2]?" k":""}"><b>${b[0]}</b> ${b[1]}</div>`).join("")).join("")}</div>
+ </div></div>`;
+
+/* ---------- Tóm tắt ---------- */
+const SUM=`<div class="wrap"><div class="scqa">
+ <div><b>Chúng ta đang ở đâu</b>Thái Dương Gia được khách tin vì sự an tâm và chu đáo. Khách quen rất trung thành, khoảng 55 khách thân thiết mang về khoảng 40% doanh thu.</div>
+ <div><b>Điều đang vướng</b>Năm 2026 doanh thu gần như đứng yên. Online tăng nhờ đơn giá thấp, showroom giảm, và mỗi tháng chỉ khoảng 24 người tìm tên mình trên Google.</div>
+ <div><b>Câu hỏi đặt ra</b>Làm sao gấp ba doanh thu mà không phải tiếp tục bán rẻ để tăng trưởng?</div>
+ <div><b>Câu trả lời</b>Bán set giá trị cao ở showroom, tìm khách mới trên Shopee, giữ khách quen qua Zalo. Đồng thời làm cho nhiều người biết và tin cái tên Thái Dương Gia.</div></div>
+ ${fx([1,2,3,4],"Showroom kéo ① và ④ · Shopee kéo ① · Zalo kéo ② và ③ · Website kéo ①")}
+ <div class="chain">${[["a","A","Tình hình 2026"],["b","B","Mục tiêu 2027"],["c1","C","Bán hàng"],["d1","D","Thương hiệu"]].map(c=>`<button data-go="${c[0]}" style="--k:var(--c-${c[1].toLowerCase()})"><small>Mục ${c[1]}</small><b>${c[2]}</b></button>`).join("")}</div></div>`;
+
+/* ---------- A (triệu đồng, đã quy đổi) ---------- */
+const A=tree({lv:[[4],[1,4],[1],[2,3],[1]],top:["Được khách tin, nhưng còn ít người biết tên","Doanh thu bán lẻ 2026: khoảng 5.185 triệu, chỉ tăng 2,6%"],
+ groups:[{t:"Online tăng, showroom giảm",s:"5.055 → 5.185 triệu",hot:1,kids:[
+  L("Showroom","Vẫn chiếm 59% doanh thu; mỗi hóa đơn từ 4,4 xuống 3,5 triệu","3.060","2025: 3.650","−16%","neg","Đang giảm","bad",1),
+  L("Shopee, Lazada","Số đơn gấp 2,3 lần nhưng giá trị đơn từ 740 nghìn xuống 550 nghìn","1.130","2025: 650","+74%","pos","Tăng nhờ đơn giá thấp","bad",1),
+  L("Website","Khách xem nhiều nhưng cứ 1.000 lượt vào chỉ hơn 1 người mua","440","2025: 340","+29%","pos","Xem nhiều, mua ít","bad",1),
+  L("Zalo","Khách quen quay lại, số đơn gần gấp đôi","405","2025: 205","+98%","pos","Đang tốt","good",0),
+  L("Facebook, điện thoại","Khách tự tìm đến","150","2025: 210","−29%","neg","Kênh phụ","sup",0)]}],
+ side:[{t:"Ít người tìm tên",n:"24/tháng",s:"Số lượt tìm “Thái Dương Gia” trên Google rồi bấm vào web"},
+  {t:"Số người tìm không tăng",n:"−3%",s:"Người ta nhớ “bát đĩa phố showroom” nhưng không nhớ tên mình"},
+  {t:"Sứ Hàn kéo cả năm",n:"+52%",s:"Hankook tăng 52%, Haengnam 47%; Krosno giảm 29%"},
+  {t:"Khách quen rất trung thành",n:"~40%",s:"Khoảng 55 khách thân thiết mang về khoảng 40% doanh thu bán lẻ"}]});
+
+/* ---------- B ---------- */
+const B=tree({lv:[[1,4],[1],[2,3],[1],[1]],top:["Doanh thu bán lẻ 2027: khoảng 15.530 triệu","Gấp ba năm 2026, tăng thêm khoảng 10.345 triệu"],
+ groups:[{t:"Doanh thu theo kênh",s:"Showroom và Shopee mang về 77% phần tăng thêm",hot:1,kids:[
+  L("Showroom","Khoảng 185 hóa đơn mỗi tháng","≈ 7.640","2026: 3.060","Gấp 2,5 lần","pos","Trọng điểm 1","hot",1),
+  L("Shopee, Lazada","Khoảng 685 đơn mỗi tháng","≈ 4.520","2026: 1.130","Gấp 4 lần","pos","Trọng điểm 2","hot",1),
+  L("Zalo","Khách quen mua lại","≈ 1.720","2026: 405","Gấp 4,2 lần","pos","Trọng điểm 3","hot",1),
+  L("Website","Cứ 100 lượt vào có 1 người mua","≈ 1.320","2026: 440","Gấp 3 lần","pos","Hỗ trợ","sup",0),
+  L("Facebook, khác","Giữ mức hiện tại","≈ 330","2026: 150","","","Hỗ trợ","sup",0)]}],
+ side:[{t:"Người tìm tên",n:"440",s:"Từ 290 lên 440 lượt mỗi năm, khoảng 37 lượt mỗi tháng"},
+  {t:"Ngân sách quảng cáo",n:"~1.000 tr",s:"Khoảng 6,5% doanh thu, gấp 3,5 lần năm 2026"},
+  {t:"Xây thương hiệu : bán hàng",n:"33 : 67",s:"Một phần ba ngân sách để nhiều người biết đến mình"}]});
+
+/* ---------- C ---------- */
+const C1=tree({lv:[[4,1],[4],[4],[1],[4],[1,4]],top:["Doanh thu sản phẩm 2027: khoảng 15.530 triệu","Sứ Hàn làm chủ lực; thủy tinh Nhật, pha lê và đồ bếp kéo khách, làm quà"],
+ groups:[{t:"Sứ Hàn chủ lực",n:"≈ 8.470",s:"Hơn một nửa doanh thu 2027",hot:1,kids:[
+  L("Hankook","Set mâm sứ tro xương cho nhà mới, bàn tiệc","≈ 5.810","2026: 1.660","Gấp 3,5 lần","pos","Gắn với tên TDG","hot",1),
+  L("Haengnam","Bộ đồ ăn, ấm tách sứ xương làm quà","≈ 1.240","2026: 350","Gấp 3,5 lần","pos","Tăng giá trị đơn","hot",1),
+  L("Sambo","Set mâm sứ hoa văn","≈ 1.420","2026: 470","Gấp 3 lần","pos","Giữ giá, lấy lãi","hot",1)]},
+  {t:"Kéo khách và làm quà",n:"≈ 7.060",s:"Gần một nửa còn lại",kids:[
+  L("Aderia","Lọ, ly thủy tinh Nhật dùng hằng ngày","≈ 2.650","2026: 880","Gấp 3 lần","pos","Kéo khách mới","sup",0),
+  L("Krosno","Ly vang, bình rượu pha lê làm quà Tết","≈ 1.590","2026: 640","Gấp 2,5 lần","pos","Tăng giá trị đơn","sup",0),
+  L("Thương hiệu khác","Đồ bếp, tre gỗ, thủy tinh chịu nhiệt","≈ 2.820","2026: 1.185","Gấp 2,4 lần","pos","Mua kèm","sup",0)]}]});
+const C2=tree({lv:[[1,4],[1],[2,3],[1],[1]],top:["Mỗi kênh phục vụ một nhóm khách","Đúng khách, đúng set, đúng kênh"],
+ groups:[{t:"Ba kênh trọng điểm",hot:1,kids:[
+  L("Showroom","Gia đình khá giả mua cho nhà mới, bàn tiệc; khách mua quà biếu","3,5 triệu/đơn","~185 hóa đơn/tháng","","","Tư vấn và chốt set","hot",1),
+  L("Shopee, Lazada","Khách mới mua đồ dùng hằng ngày, sợ hàng giả và vỡ","550 nghìn/đơn","~685 đơn/tháng","","","Tìm khách mới","hot",1),
+  L("Zalo","Khoảng 55 khách thân thiết và khách đã từng mua","2,2 triệu/đơn","~65 đơn/tháng","","","Giữ khách quen","hot",1)]},
+  {t:"Hai kênh hỗ trợ",kids:[
+  L("Website","Khách tìm hiểu kỹ trước khi mua","2,6 triệu/đơn","~45 đơn/tháng","","","Tạo niềm tin","sup",0),
+  L("Facebook, khác","Khách tự tìm đến","~330 triệu/năm","","","","Kênh phụ","sup",0)]}],
+ side:[{t:"Tăng giá trị đơn",n:"",lv:[4],s:"Bán theo set mâm Hankook, set quà Haengnam và Krosno dịp cuối năm"},
+  {t:"Ưu đãi cho khách quen",n:"",lv:[2,3],s:"Quà kèm bộ sưu tập và đặc quyền thành viên thay cho giảm giá"}]});
+
+/* ---------- D ---------- */
+const D1=tree({top:["Người mua là những gia đình khá giả biết chọn","40–55 tuổi, cả nam và nữ, sống ở thành phố, thích sự sang trọng kín đáo"],
+ groups:[{t:"Họ là ai",hot:1,kids:[
+  L("Nơi sống","Các khu đô thị cao cấp nội và ven nội thành Hà Nội","Top 20%","thu nhập hộ 40–150 triệu/tháng","","","Chân dung","hot",1),
+  L("Khi nào mua","Mua dần cho bàn ăn, khi có nhà mới, đám cưới, quà biếu đối tác","4 dịp chính","","","","Chân dung","hot",1)]},
+  {t:"Họ nghĩ gì",kids:[
+  L("Điều họ tin","“Tiền nào của đó”, “bàn ăn là tấm gương của gia chủ”","Chất lượng thật","","","","Niềm tin","sup",0),
+  L("Điều họ sợ","Hàng giả, chì trong men, vỡ khi giao, tiền triệu mà như hàng chợ","Sợ mua nhầm","","","","Nỗi lo","sup",0),
+  L("Họ nghe ai","Bạn bè thân, nhóm cắm hoa, nhóm khoe mâm cơm; không theo người nổi tiếng","Truyền miệng","","","","Kênh tin cậy","sup",0)]}]});
+const LAD=[["Lõi cảm xúc","Yên lòng vì đã chọn đúng cho người mình thương, và mình cũng được chăm lại."],
+ ["Giá trị bản thân","Tôi là người chu đáo, có gu, hiểu giá trị thật mà không cần phô trương."],
+ ["Lợi ích cảm xúc","An lòng vì che chở được người thương. Được nâng niu như người nhà, tự hào khi đãi khách, trọn vẹn khi trao quà."],
+ ["Lợi ích lý tính","An toàn cho thực phẩm, bền và chịu nhiệt đúng chuẩn, hàng về nguyên vẹn, không phải tự thẩm định từng món."],
+ ["Thuộc tính","Thủy tinh, pha lê, gốm sứ từ thương hiệu gốc châu Âu, Nhật, Hàn; không chì, không cadmium; đóng gói chống sốc; 32 năm tuyển chọn."]];
+const LADDER=`<div class="wrap ladder"><div class="ess"><b>Chu đáo có bảo chứng</b><span>“Chọn như chọn cho nhà mình.”</span></div>${LAD.map((r,i)=>`<div class="ask">${i===0?"↑":"↑ để làm gì?"}</div><div class="rung${i===0?" top1":""}" style="width:${60+i*10}%"><div>${r[0]}</div><div>${r[1]}</div></div>`).join("")}</div>`;
+const D3=tree({lv:[[1],[4],[4],[2],[2,3]],top:["Hai trụ định vị, năm mảng nội dung","Nói điềm tĩnh, có bằng chứng, không khoe khoang"],
+ groups:[{t:"An tâm",s:"Lý do để khách mới dám mua: an toàn có kiểm định, chính hãng, hàng về nguyên vẹn",hot:1,kids:[
+  L("Câu chuyện nguồn gốc","Nghề thủ công Nhật của Aderia, pha lê Ba Lan của Krosno","25%","","","","Để được biết đến","hot",1),
+  L("Chuẩn bàn ăn","Set mâm Hankook, Sambo và cách bày bàn đẹp","25%","","","","Để khách mua set","hot",1)]},
+  {t:"Chu đáo",s:"Lý do để khách quay lại: 32 năm chọn giúp, chăm như người nhà",kids:[
+  L("Gợi ý quà tặng","Set quà Haengnam, Krosno, Glencairn","20%","","","","Để đơn lớn hơn","sup",0),
+  L("Chuyện của khách","Khách quen kể lại bộ sứ dùng nhiều năm","15%","","","","Để khách quay lại","sup",0),
+  L("Cách dùng và giữ gìn","Bảo quản pha lê, sứ xương bền lâu","15%","","","","Để khách quay lại","sup",0)]}]});
+const D4=tree({lv:[[1],[1],[1],[2],[2,1]],top:["Kênh xây thương hiệu: khoảng 330 triệu","Để khoảng 440 người mỗi năm chủ động tìm tên Thái Dương Gia"],
+ groups:[{t:"Kênh quảng cáo",hot:1,kids:[
+  L("Facebook, Instagram","Video Hankook, Haengnam; quảng cáo quanh khu showroom","≈ 90 triệu","dồn 60% vào tháng 9 đến tháng 1","","","Trọng điểm 1","hot",1),
+  L("Người dùng thật review","Review set mâm từ những người có gu, trong nhóm nhỏ","≈ 160 triệu","","","","Trọng điểm 2","hot",1),
+  L("Google, YouTube","Đón người tìm “Thái Dương Gia” và từ khóa bát đĩa theo khu vực","≈ 80 triệu","","","","Trọng điểm 3","hot",1)]},
+  {t:"Kênh của mình",kids:[
+  L("Showroom","Nơi khách cảm nhận sự chu đáo; hỏi khách biết mình qua đâu","Trải nghiệm","","","","Đo nhận biết","sup",0),
+  L("Zalo OA","Khách quen giới thiệu thêm khách mới","Giới thiệu","","","","Truyền miệng","sup",0)]}]});
+
+/* ---------- B2: công thức và trọng tâm từng kênh ---------- */
+const MXR=[["Showroom","3.060 → 7.640 tr · ×2,5","880 → ~2.200 hóa đơn",[1,"Lượt khách đến ×2,5, khoảng 185 hóa đơn/tháng"],[0,"Định danh tại quầy 47 → 100 khách/tháng"],null,[1,"Bán set để giữ 3,5 tr/đơn (2025 từng 4,4 tr)"]],
+ ["Shopee, Lazada","1.130 → 4.520 tr · ×4","2.060 → ~8.230 đơn",[1,"Số đơn ×4, khoảng 685 đơn/tháng"],[0,"Mời khách sang Zalo để mua lại"],null,[0,"Mua kèm, giữ 550 nghìn/đơn"]],
+ ["Zalo","405 → 1.720 tr · ×4,2","185 → ~785 đơn",null,[1,"~55 khách Vàng+; nâng tỷ lệ khách năm trước quay lại từ ~9%"],[1,"Từ ~1,2 lần/khách/năm; nhắc trong 2–4 tuần sau đơn đầu, theo dịp Tết, tân gia, cưới"],[0,"Set quà, giữ 2,2 tr/đơn"]],
+ ["Website","440 → 1.320 tr · ×3","170 → ~520 đơn",[1,"Tỷ lệ mua ~0,15% → 1%"],[0,"Khoảng 1/3 doanh thu từ khách cũ"],null,[0,"Giữ 2,6 tr/đơn"]],
+ ["Facebook, khác","150 → 330 tr · ×2,2","",[0,"Khách tự tìm đến"],null,null,null]];
+const FD=[,"Người mua lần đầu. Đo bằng số khách mới mỗi tháng.","Khách đã mua và mua lại. 2026: khoảng <b>250</b> khách quay lại (18% số khách); chỉ khoảng <b>9%</b> khách 2025 mua lại trong 2026.","Số lần một khách mua trong năm. 2026: khoảng <b>1,2</b> lần/khách (2025 tương đương); khoảng 12% khách mua từ 2 lần.","Tiền trên mỗi đơn. 2026: khoảng <b>1,5 tr</b> chung mọi kênh (2025: 2,4 tr)."];
+const fcard=n=>`<div class="fc l${n}">${chip(n)}<p>${FD[n]}</p></div>`;
+const BX=`<div class="wrap"><div class="fbig"><div class="eq">Doanh thu = (</div>${fcard(1)}<div class="eq">+</div>${fcard(2)}<div class="eq">) ×</div>${fcard(3)}<div class="eq">×</div>${fcard(4)}</div>
+ <div class="mxw"><table class="mx"><thead><tr><th>Kênh</th><th>Doanh thu 2026 → 2027</th>${[1,2,3,4].map(n=>`<th>${chip(n)}</th>`).join("")}</tr></thead><tbody>
+ ${MXR.map(r=>`<tr><td class="ch"><b>${r[0]}</b></td><td class="ch"><b>${r[1]}</b><span>${r[2]}</span></td>${[3,4,5,6].map((j,i)=>{const c=r[j];return c?`<td class="k l${i+1}${c[0]?" on":""}"><b>${c[0]?"● Trọng tâm":"○ Hỗ trợ"}</b><small>${c[1]}</small></td>`:`<td class="k"><span class="nil">—</span></td>`}).join("")}</tr>`).join("")}
+ </tbody></table></div>
+ <p class="mxn">● Trọng tâm: đặt KPI và ngân sách vào đây · ○ Hỗ trợ. Lưu ý: kế hoạch giữ giá trị đơn từng kênh như 2026, nên giá trị đơn chung giảm từ khoảng 1,5 xuống khoảng 1,3 triệu vì Shopee chiếm nhiều đơn hơn. ④ chỉ tăng nếu showroom và Zalo bán set vượt mức giữ. Số ② ③: khách bán lẻ online có mã khách trên hệ thống bán hàng, 01/2025–12/2026; chưa gồm showroom. Khách quay lại thường mua lại sau khoảng 18 ngày (trung vị).</p></div>`;
+const STRIP={a:fx([1,2,3,4],"2026: ① tăng nhờ Shopee, ④ giảm, ② ③ đứng yên (~1,2 lần/khách; ~9% khách 2025 quay lại)"),
+ b:fx([1,2,3,4],"Mỗi thẻ kênh ghi đòn bẩy trọng tâm, chi tiết ở slide sau"),
+ c1:fx([1,4],"Sản phẩm kéo ① khách mới hoặc nâng ④ giá trị đơn"),
+ c2:fx([1,2,3,4],"Mỗi kênh một đòn bẩy trọng tâm"),
+ d1:aw("Slide này: ai cần biết tên mình"),
+ d2:aw("Slide này: điều khiến khách nhớ tên mình"),
+ d3:aw("Slide này: nội dung để khách nhớ và tìm tên; đòn bẩy ghi trên từng thẻ"),
+ d4:aw("Slide này: kênh đưa tên đến khách; mỗi kênh phải làm tăng lượt tìm tên")};
+
+/* ---------- Danh sách slide ---------- */
+const SEC={o:["","Mở đầu"],a:["A","Mục A · Tình hình kinh doanh và nhận biết thương hiệu 2026"],b:["B","Mục B · Mục tiêu 2027"],c:["C","Mục C · Chiến lược bán hàng (trade marketing)"],d:["D","Mục D · Chiến lược thương hiệu (brand marketing)"]};
+const SL=[["tong-quan","Tổng quan","Thái Dương Gia: nhà tuyển chọn đồ bàn ăn cao cấp","Tổng quan thương hiệu và sản phẩm",OV,"o"],
+ ["tom-tat","Tóm tắt","Năm 2027, Thái Dương Gia đặt mục tiêu gấp ba doanh thu bán lẻ","Tóm tắt kế hoạch 2027",SUM,"o"],
+ ["a","A · Tình hình","2026: Thái Dương Gia được khách tin, nhưng còn ít người biết tên","",A,"a"],
+ ["b","B · Mục tiêu","2027: gấp ba doanh thu, và nhiều người tìm tên mình hơn","Phần 1/2 · Doanh thu theo kênh",B,"b"],
+ ["bx","B · Mục tiêu","Một công thức cho mọi kênh: mỗi kênh kéo một đòn bẩy","Phần 2/2 · Công thức tăng trưởng",BX,"b"],
+ ["c1","C · Bán hàng","Sứ Hàn gánh hơn một nửa doanh thu 2027","Phần 1/2 · Sản phẩm và doanh thu",C1,"c"],
+ ["c2","C · Bán hàng","Mỗi kênh phục vụ một nhóm khách, với một mức giá trị đơn","Phần 2/2 · Khách hàng, giá trị đơn, vai trò kênh",C2,"c"],
+ ["d1","D · Thương hiệu","Người mua là những gia đình khá giả biết chọn","Phần 1/4 · Khách hàng",D1,"d"],
+ ["d2","D · Thương hiệu","Điều khách thật sự mua là sự yên lòng","Phần 2/4 · Định vị, đọc từ dưới lên",LADDER,"d"],
+ ["d3","D · Thương hiệu","Nội dung kể về hai điều: an tâm và chu đáo","Phần 3/4 · Nội dung",D3,"d"],
+ ["d4","D · Thương hiệu","Để nhiều người biết tên, dồn vào ba kênh","Phần 4/4 · Kênh chủ lực",D4,"d"]];
+$("main").innerHTML=SL.map(s=>{const [l,name]=SEC[s[5]];return `<section class="slide" data-c="${s[5]}" id="s-${s[0]}" hidden><div class="eyb">${l?`<span class="ltr">${l}</span>`:""}<span>${name}</span>${s[3]?`<i>· ${s[3]}</i>`:""}</div><h2>${s[2]}</h2>${STRIP[s[0]]||""}<div class="stage">${s[4]}</div></section>`}).join("");
+const GR=[...new Set(SL.map(s=>s[1]))];
+$("tabs").innerHTML=GR.map(g=>`<button data-g="${g}" style="--acc:var(--c-${SL.find(s=>s[1]===g)[5]})">${g}</button>`).join("");
+const pal=$("pal");try{pal.value=localStorage.getItem("tdg-pal")||"contrast"}catch(e){}
+const setPal=()=>{document.documentElement.dataset.pal=pal.value;try{localStorage.setItem("tdg-pal",pal.value)}catch(e){}};
+pal.onchange=setPal;setPal();
+let cur=0;
+function go(i){cur=Math.max(0,Math.min(SL.length-1,i));
+ SL.forEach((s,j)=>$("s-"+s[0]).hidden=j!==cur);
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.g===SL[cur][1]));
+ $("cnt").textContent=`${cur+1} / ${SL.length}`;
+ if(location.hash!=="#"+SL[cur][0])history.replaceState(null,"","#"+SL[cur][0])}
+const idx=h=>Math.max(0,SL.findIndex(s=>s[0]===h));
+document.addEventListener("click",e=>{const t=e.target.closest("[data-g],[data-go]");if(!t)return;
+ go(t.dataset.g?SL.findIndex(s=>s[1]===t.dataset.g):idx(t.dataset.go))});
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="PageDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1)});
+window.addEventListener("hashchange",()=>go(idx(location.hash.slice(1))));
+go(idx(location.hash.slice(1)));
+}
+</script>
+</body></html>
